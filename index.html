@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Rent furniture and home appliances with flexible monthly plans.">
+
+    <title>RentNest | Furniture & Appliance Rentals</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="container header-inner">
+
+            <a href="#home" class="brand">🏠 RentNest</a>
+
+            <button class="menu-toggle" id="menu-toggle" type="button">
+                ☰
+            </button>
+
+            <nav class="primary-nav" id="primary-navigation">
+                <a href="#home" data-view="home">Home</a>
+                <a href="#products" data-view="products">Browse Rentals</a>
+                <a href="#how-it-works" data-view="how-it-works">How It Works</a>
+                <a href="#dashboard" data-view="dashboard">My Rentals</a>
+                <a href="#support" data-view="support">Support</a>
+            </nav>
+
+            <div class="header-actions">
+                <button id="location-button" type="button">
+                    📍 <span id="selected-city">Hyderabad</span>
+                </button>
+
+                <a href="#cart" data-view="cart">
+                    🛒 <span id="cart-count">0</span>
+                </a>
+
+                <a href="#login" id="account-link" data-view="login">
+                    Login
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main id="main-content">
+
+        <!-- HOME PAGE -->
+        <section class="page-view" id="home" data-page="home">
+
+            <div class="hero-section">
+                <div class="container hero-grid">
+
+                    <div class="hero-content">
+
+                        <p>Flexible Rentals for Modern Living</p>
+
+                        <h1>
+                            Make Yourself at Home.
+                            <span>Rent the Rest.</span>
+                        </h1>
+
+                        <p>
+                            Get the furniture and appliances you need
+                            without the commitment of buying.
+                        </p>
+
+                        <div class="hero-actions">
+                            <a href="#products" data-view="products">
+                                Explore Rentals
+                            </a>
+
+                            <a href="#how-it-works" data-view="how-it-works">
+                                How It Works
+                            </a>
+                        </div>
+
+                    </div>
+
+                    <div class="hero-visual">
+                        <img src="assets/images/hero-living-room.jpg"
+                            alt="Living Room Furniture"
+                            onerror="this.hidden=true">
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- CATEGORIES -->
+            <section class="section">
+                <div class="container">
+
+                    <h2>Shop By Category</h2>
+
+                    <div class="category-grid">
+
+                        <a href="#products" data-view="products"
+                            data-category="Furniture">
+                            🛋️
+                            <h3>Furniture</h3>
+                            <p>Sofas, Beds, Tables</p>
+                        </a>
+
+                        <a href="#products" data-view="products"
+                            data-category="Appliances">
+                            🧺
+                            <h3>Appliances</h3>
+                            <p>Fridges, Washers, TVs</p>
+                        </a>
+
+                        <a href="#products" data-view="products">
+                            🏠
+                            <h3>All Rentals</h3>
+                            <p>Explore Everything</p>
+                        </a>
+
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- FEATURED PRODUCTS -->
+            <section class="section">
+                <div class="container">
+
+                    <h2>Featured Rentals</h2>
+
+                    <div class="product-grid" id="featured-products">
+                        <p>Featured products will appear here.</p>
+                    </div>
+
+                </div>
+            </section>
+
+        </section>
+
+
+        <!-- HOW IT WORKS -->
+        <section class="page-view" id="how-it-works"
+            data-page="how-it-works" hidden>
+
+            <div class="container">
+
+                <h1>How Renting Works</h1>
+
+                <ol>
+                    <li>Browse Products</li>
+                    <li>Select Your Rental Plan</li>
+                    <li>Schedule Delivery</li>
+                    <li>Manage Your Rental</li>
+                </ol>
+
+                <a href="#products" data-view="products">
+                    Start Browsing
+                </a>
+
+            </div>
+        </section>
+
+
+        <!-- PRODUCTS PAGE -->
+        <section class="page-view" id="products"
+            data-page="products" hidden>
+
+            <div class="container">
+
+                <h1>Explore Rental Products</h1>
+
+                <form id="filter-form">
+
+                    <input type="search" id="product-search"
+                        placeholder="Search products">
+
+                    <select name="category">
+                        <option value="all">All Products</option>
+                        <option value="Furniture">Furniture</option>
+                        <option value="Appliances">Appliances</option>
+                    </select>
+
+                    <input type="number" id="max-rent"
+                        placeholder="Maximum Monthly Rent">
+
+                    <label for="sort-products">Sort By</label>
+
+                    <select id="sort-products">
+                        <option value="default">Recommended</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                    </select>
+
+                    <button type="reset">Reset Filters</button>
+
+                </form>
+
+                <p id="results-count" aria-live="polite"></p>
+
+                <p id="empty-products" hidden>
+                    No products match your filters.
+                </p>
+
+                <div class="product-grid" id="product-grid">
+
+                    <article class="product-card"
+                        data-product-id="sofa-001"
+                        data-category="Furniture"
+                        data-price="899">
+
+                        <div class="product-image">🛋️</div>
+
+                        <h3>Comfort 3-Seater Sofa</h3>
+                        <p>₹899 / month</p>
+                        <p>Deposit: ₹1500</p>
+
+                        <button type="button"
+                            data-product-detail="sofa-001">
+                            View Details
+                        </button>
+
+                    </article>
+
+
+                    <article class="product-card"
+                        data-product-id="bed-001"
+                        data-category="Furniture"
+                        data-price="1099">
+
+                        <div class="product-image">🛏️</div>
+
+                        <h3>Queen Size Bed</h3>
+                        <p>₹1099 / month</p>
+                        <p>Deposit: ₹2000</p>
+
+                        <button type="button"
+                            data-product-detail="bed-001">
+                            View Details
+                        </button>
+
+                    </article>
+
+
+                    <article class="product-card"
+                        data-product-id="fridge-001"
+                        data-category="Appliances"
+                        data-price="1199">
+
+                        <div class="product-image">🧊</div>
+
+                        <h3>Double Door Refrigerator</h3>
+                        <p>₹1199 / month</p>
+                        <p>Deposit: ₹2200</p>
+
+                        <button type="button"
+                            data-product-detail="fridge-001">
+                            View Details
+                        </button>
+
+                    </article>
+
+
+                    <article class="product-card"
+                        data-product-id="washer-001"
+                        data-category="Appliances"
+                        data-price="999">
+
+                        <div class="product-image">🧺</div>
+
+                        <h3>Washing Machine</h3>
+                        <p>₹999 / month</p>
+                        <p>Deposit: ₹1800</p>
+
+                        <button type="button"
+                            data-product-detail="washer-001">
+                            View Details
+                        </button>
+
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- PRODUCT DETAILS -->
+        <section class="page-view" id="product-details"
+            data-page="product-details" hidden>
+
+            <div class="container">
+
+                <h1 id="detail-title">Product Details</h1>
+
+                <p id="detail-description"></p>
+
+                <img id="detail-image" src="" alt="Product Image" hidden>
+
+                <p id="detail-category"></p>
+
+                <h3 id="detail-rent">₹0 / month</h3>
+
+                <p id="detail-deposit"></p>
+
+                <p id="detail-availability"></p>
+
+                <form id="add-to-cart-form">
+
+                    <input type="hidden" id="selected-product-id">
+
+                    <label for="rental-tenure">Rental Tenure</label>
+
+                    <select id="rental-tenure">
+                        <option value="3">3 Months</option>
+                        <option value="6">6 Months</option>
+                        <option value="12">12 Months</option>
+                    </select>
+
+                    <label for="rental-quantity">Quantity</label>
+
+                    <input type="number" id="rental-quantity"
+                        min="1" max="10" value="1">
+
+                    <button type="submit">
+                        Add to Cart
+                    </button>
+
+                </form>
+
+            </div>
+        </section>
+
+
+        <!-- CART -->
+        <section class="page-view" id="cart"
+            data-page="cart" hidden>
+
+            <div class="container">
+
+                <h1>Your Rental Cart</h1>
+
+                <div id="cart-items">
+                    Your Cart is Empty.
+                </div>
+
+                <h3>
+                    Monthly Rent:
+                    <span id="cart-monthly-total">₹0</span>
+                </h3>
+
+                <h3>
+                    Security Deposit:
+                    <span id="cart-deposit-total">₹0</span>
+                </h3>
+
+                <h2>
+                    Estimated Total:
+                    <span id="cart-estimated-total">₹0</span>
+                </h2>
+
+                <a href="#checkout" data-view="checkout">
+                    Proceed to Checkout
+                </a>
+
+            </div>
+        </section>
+
+
+        <!-- CHECKOUT -->
+        <section class="page-view" id="checkout"
+            data-page="checkout" hidden>
+
+            <div class="container">
+
+                <h1>Schedule Your Delivery</h1>
+
+                <div id="checkout-items"></div>
+
+                <p>
+                    Monthly Total:
+                    <strong id="checkout-monthly-total">₹0</strong>
+                </p>
+
+                <p>
+                    Deposit Total:
+                    <strong id="checkout-deposit-total">₹0</strong>
+                </p>
+
+                <form id="checkout-form">
+
+                    <label>Full Name</label>
+                    <input type="text" name="fullName" required>
+
+                    <label>Phone Number</label>
+                    <input type="tel" name="phone" required>
+
+                    <label>Email</label>
+                    <input type="email" name="email" required>
+
+                    <label>Delivery Address</label>
+                    <textarea name="address" required></textarea>
+
+                    <label>City</label>
+                    <input type="text" name="city"
+                        id="delivery-city"
+                        value="Hyderabad" required>
+
+                    <label>PIN Code</label>
+                    <input type="text" name="pinCode"
+                        pattern="[0-9]{6}" required>
+
+                    <label>Delivery Date</label>
+                    <input type="date" name="deliveryDate"
+                        id="delivery-date" required>
+
+                    <label>Delivery Slot</label>
+
+                    <select name="deliverySlot" required>
+                        <option value="">Select Slot</option>
+                        <option value="morning">9 AM - 12 PM</option>
+                        <option value="afternoon">12 PM - 4 PM</option>
+                        <option value="evening">4 PM - 8 PM</option>
+                    </select>
+
+                    <button type="submit">
+                        Submit Rental Request
+                    </button>
+
+                    <p id="checkout-message"></p>
+
+                </form>
+
+            </div>
+        </section>
+
+
+        <!-- LOGIN -->
+        <section class="page-view" id="login"
+            data-page="login" hidden>
+
+            <div class="container">
+
+                <h1>Welcome Back</h1>
+
+                <form id="login-form">
+
+                    <label>Email Address</label>
+                    <input type="email" id="login-email"
+                        name="email" required>
+
+                    <label>Password</label>
+                    <input type="password" name="password" required>
+
+                    <button type="submit">Login</button>
+
+                    <p id="login-message"></p>
+
+                </form>
+
+                <a href="#register" data-view="register">
+                    Create an Account
+                </a>
+
+            </div>
+        </section>
+
+
+        <!-- REGISTER -->
+        <section class="page-view" id="register"
+            data-page="register" hidden>
+
+            <div class="container">
+
+                <h1>Create Your Account</h1>
+
+                <form id="register-form">
+
+                    <label>Full Name</label>
+                    <input type="text" name="name" required>
+
+                    <label>Email</label>
+                    <input type="email" name="email" required>
+
+                    <label>Phone Number</label>
+                    <input type="tel" name="phone" required>
+
+                    <label>Password</label>
+                    <input type="password" name="password"
+                        minlength="8" required>
+
+                    <label>Confirm Password</label>
+                    <input type="password" name="confirmPassword"
+                        minlength="8" required>
+
+                    <button type="submit">Register</button>
+
+                    <p id="register-message"></p>
+
+                </form>
+
+            </div>
+        </section>
+
+
+        <!-- CUSTOMER DASHBOARD -->
+        <section class="page-view" id="dashboard"
+            data-page="dashboard" hidden>
+
+            <div class="container">
+
+                <h1>My Rental Dashboard</h1>
+
+                <div class="stat-grid">
+
+                    <div class="stat-card">
+                        <h3>Active Rentals</h3>
+                        <strong id="active-rental-count">0</strong>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Monthly Rent</h3>
+                        <strong id="account-monthly-rent">₹0</strong>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Support Requests</h3>
+                        <strong id="open-support-count">0</strong>
+                    </div>
+
+                </div>
+
+                <h2>Active Rentals</h2>
+
+                <div id="active-rentals-list">
+                    No Active Rentals.
+                </div>
+
+                <a href="#history" data-view="history">
+                    Rental History
+                </a>
+
+            </div>
+        </section>
+
+
+        <!-- RENTAL HISTORY -->
+        <section class="page-view" id="history"
+            data-page="history" hidden>
+
+            <div class="container">
+
+                <h1>Rental History</h1>
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Order</th>
+                            <th>Products</th>
+                            <th>Start Date</th>
+                            <th>Status</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="rental-history-body">
+                        <tr>
+                            <td colspan="5">No Orders Available</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+        </section>
+
+
+        <!-- MAINTENANCE -->
+        <section class="page-view" id="maintenance"
+            data-page="maintenance" hidden>
+
+            <div class="container">
+
+                <h1>Request Maintenance</h1>
+
+                <form id="maintenance-form">
+
+                    <label>Rental Item</label>
+
+                    <select name="rentalId"
+                        id="maintenance-rental" required>
+
+                        <option value="">Select Rental</option>
+
+                    </select>
+
+                    <label>Issue Type</label>
+
+                    <select name="issueType" required>
+                        <option value="repair">Repair</option>
+                        <option value="damage">Damage</option>
+                        <option value="other">Other</option>
+                    </select>
+
+                    <label>Description</label>
+                    <textarea name="description" required></textarea>
+
+                    <label>Contact Number</label>
+                    <input type="tel" name="phone" required>
+
+                    <button type="submit">Send Request</button>
+
+                    <p id="maintenance-message"></p>
+
+                </form>
+
+            </div>
+        </section>
+
+
+        <!-- RETURNS -->
+        <section class="page-view" id="returns"
+            data-page="returns" hidden>
+
+            <div class="container">
+
+                <h1>Returns & Extensions</h1>
+
+                <form id="returns-form">
+
+                    <label>Rental Item</label>
+
+                    <select name="rentalId"
+                        id="return-rental" required>
+
+                        <option value="">Select Rental</option>
+
+                    </select>
+
+                    <label>Request Type</label>
+
+                    <select name="requestType">
+                        <option value="return">Return</option>
+                        <option value="extension">Extension</option>
+                    </select>
+
+                    <label>Preferred Date</label>
+                    <input type="date" name="preferredDate"
+                        id="return-date" required>
+
+                    <label>Notes</label>
+                    <textarea name="notes"></textarea>
+
+                    <button type="submit">Submit Request</button>
+
+                    <p id="returns-message"></p>
+
+                </form>
+
+            </div>
+        </section>
+
+
+        <!-- SUPPORT -->
+        <section class="page-view" id="support"
+            data-page="support" hidden>
+
+            <div class="container">
+
+                <h1>Help & Support</h1>
+
+                <p>How can we help you?</p>
+
+                <a href="#maintenance" data-view="maintenance">
+                    Maintenance Request
+                </a>
+
+                <a href="#returns" data-view="returns">
+                    Returns & Extensions
+                </a>
+
+                <a href="#contact" data-view="contact">
+                    Contact Us
+                </a>
+
+            </div>
+        </section>
+
+
+        <!-- CONTACT -->
+        <section class="page-view" id="contact"
+            data-page="contact" hidden>
+
+            <div class="container">
+
+                <h1>Contact Us</h1>
+
+                <form id="contact-form">
+
+                    <label>Name</label>
+                    <input type="text" name="name" required>
+
+                    <label>Email</label>
+                    <input type="email" name="email" required>
+
+                    <label>Subject</label>
+                    <input type="text" name="subject" required>
+
+                    <label>Message</label>
+                    <textarea name="message" required></textarea>
+
+                    <button type="submit">Send Message</button>
+
+                    <p id="contact-message"></p>
+
+                </form>
+
+            </div>
+        </section>
+
+
+        <!-- ADMIN DASHBOARD -->
+        <section class="page-view" id="admin"
+            data-page="admin" hidden>
+
+            <div class="container">
+
+                <h1>Admin Dashboard</h1>
+
+                <nav class="admin-nav">
+
+                    <a href="#admin"
+                        data-admin-section="overview">Overview</a>
+
+                    <a href="#admin"
+                        data-admin-section="inventory">Inventory</a>
+
+                    <a href="#admin"
+                        data-admin-section="orders">Orders</a>
+
+                    <a href="#admin"
+                        data-admin-section="users">Users</a>
+
+                    <a href="#admin"
+                        data-admin-section="reports">Reports</a>
+
+                </nav>
+
+
+                <!-- ADMIN OVERVIEW -->
+                <div id="admin-overview" class="admin-panel">
+
+                    <h2>Business Overview</h2>
+
+                    <p>
+                        Active Rentals:
+                        <strong id="admin-active-rentals">0</strong>
+                    </p>
+
+                    <p>
+                        Monthly Revenue:
+                        <strong id="admin-mrr">₹0</strong>
+                    </p>
+
+                    <p>
+                        Available Products:
+                        <strong id="admin-available-products">0</strong>
+                    </p>
+
+                    <p>
+                        Total Products:
+                        <strong id="admin-total-products">0</strong>
+                    </p>
+
+                    <p>
+                        Total Orders:
+                        <strong id="admin-total-orders">0</strong>
+                    </p>
+
+                </div>
+
+
+                <!-- ADMIN INVENTORY -->
+                <div id="admin-inventory"
+                    class="admin-panel" hidden>
+
+                    <h2>Product Inventory</h2>
+
+                    <form id="admin-product-form">
+
+                        <input type="hidden" name="id">
+
+                        <label>Product Name</label>
+                        <input type="text" name="name"
+                            placeholder="Product Name" required>
+
+                        <label>Category</label>
+
+                        <select name="category" required>
+                            <option value="Furniture">Furniture</option>
+                            <option value="Appliances">Appliances</option>
+                        </select>
+
+                        <label>Monthly Rent</label>
+                        <input type="number" name="monthlyRent"
+                            min="1" placeholder="Monthly Rent" required>
+
+                        <label>Deposit</label>
+                        <input type="number" name="deposit"
+                            min="0" placeholder="Deposit" required>
+
+                        <label>Stock</label>
+                        <input type="number" name="stock"
+                            min="0" placeholder="Available Stock" required>
+
+                        <label>Rental Tenures</label>
+                        <input type="text" name="tenures"
+                            placeholder="3,6,12" value="3,6,12">
+
+                        <label>Description</label>
+                        <textarea name="description"
+                            placeholder="Product description"></textarea>
+
+                        <button type="submit">Save Product</button>
+
+                        <p id="admin-product-message"></p>
+
+                    </form>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Category</th>
+                                <th>Rent</th>
+                                <th>Stock</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="admin-product-list"></tbody>
+                    </table>
+
+                </div>
+
+
+                <!-- ADMIN ORDERS -->
+                <div id="admin-orders"
+                    class="admin-panel" hidden>
+
+                    <h2>Manage Orders</h2>
+
+                    <div id="admin-orders-list"></div>
+
+                </div>
+
+
+                <!-- ADMIN USERS -->
+                <div id="admin-users"
+                    class="admin-panel" hidden>
+
+                    <h2>Manage Users</h2>
+
+                    <div id="admin-users-list"></div>
+
+                </div>
+
+
+                <!-- ADMIN REPORTS -->
+                <div id="admin-reports"
+                    class="admin-panel" hidden>
+
+                    <h2>Reports & Analytics</h2>
+
+                    <p>
+                        Product Utilization:
+                        <strong id="admin-utilization">0%</strong>
+                    </p>
+
+                    <p>
+                        Customer Retention:
+                        <strong id="admin-retention">0%</strong>
+                    </p>
+
+                    <p>
+                        Average Resolution Time:
+                        <strong id="admin-resolution-time">—</strong>
+                    </p>
+
+                    <button type="button" id="export-report">
+                        Export Report
+                    </button>
+
+                </div>
+
+
+                <!-- SERVICE AREA MANAGEMENT -->
+                <div class="admin-panel">
+
+                    <h2>Service Area Management</h2>
+
+                    <form id="admin-service-area-form">
+
+                        <label>City</label>
+                        <input type="text" name="city" required>
+
+                        <label>PIN Codes</label>
+                        <input type="text" name="pinCodes"
+                            placeholder="500001, 500002" required>
+
+                        <button type="submit">
+                            Add Service Area
+                        </button>
+
+                    </form>
+
+                    <div id="admin-service-areas-list"></div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- TERMS -->
+        <section class="page-view" id="terms"
+            data-page="terms" hidden>
+
+            <div class="container">
+
+                <h1>Rental Terms</h1>
+
+                <p>Rental policies and conditions.</p>
+
+            </div>
+        </section>
+
+
+        <!-- PRIVACY -->
+        <section class="page-view" id="privacy"
+            data-page="privacy" hidden>
+
+            <div class="container">
+
+                <h1>Privacy Policy</h1>
+
+                <p>Your personal information is protected.</p>
+
+            </div>
+        </section>
+
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <h2>RentNest</h2>
+
+            <p>
+                Flexible Furniture and Appliance Rentals
+                for Everyday Living.
+            </p>
+
+            <a href="#products" data-view="products">
+                Browse Rentals
+            </a>
+
+            <a href="#support" data-view="support">
+                Support
+            </a>
+
+            <a href="#contact" data-view="contact">
+                Contact
+            </a>
+
+            <a href="#admin" data-view="admin">
+                Admin Portal
+            </a>
+
+            <p>
+                © <span id="current-year">2026</span>
+                RentNest. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- TOAST MESSAGE -->
+    <div id="toast" class="toast" hidden></div>
+
+
+    <!-- CITY SELECTION DIALOG -->
+    <dialog id="city-dialog">
+
+        <form method="dialog">
+
+            <h2>Select Your City</h2>
+
+            <label for="city-select">Choose City</label>
+
+            <select id="city-select"></select>
+
+            <div class="dialog-actions">
+
+                <button type="button" id="save-city">
+                    Save City
+                </button>
+
+                <button type="submit">
+                    Cancel
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+
+</body>
+</html>
